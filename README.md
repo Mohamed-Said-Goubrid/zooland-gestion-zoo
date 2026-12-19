@@ -31,6 +31,10 @@ Les pages de consultation et les formulaires illustrent la circulation des donn�
 
 Ce dépôt contient des extraits de l’application. Certains composants nécessaires au lancement, les données de démonstration et les médias ne sont pas inclus. La version publique ne peut donc pas être exécutée seule. Les fichiers originaux du projet sont conservés dans le dépôt privé.
 
+## Rapport de base de données
+
+Le [rapport du projet](./docs/rapport-zooland.pdf) présente le modèle conceptuel, le schéma relationnel, le dictionnaire des données et des exemples de requêtes. Les numéros étudiants sont masqués sur la couverture de la copie publique.
+
 ## Compétences mobilisées
 
 PHP · SQL · HTML · CSS · Modélisation relationnelle · Développement web
