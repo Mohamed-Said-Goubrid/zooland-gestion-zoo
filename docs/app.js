@@ -359,7 +359,17 @@ function gallery() {
     body.append(node('h3',a.nom_an),node('p',species?.nom_usuel || 'Espèce'),button('Voir la fiche','small',()=>animalDetail(a)));
     card.append(img,body); grid.append(card);
   }
-  content.append(grid);
+  const illustrations = node('div',null,'gallery');
+  for (const [file,title] of [
+    ['home-hero.png','Tigre'], ['felins.png','Félins'], ['primates.png','Primates'],
+    ['rapaces.png','Rapaces'], ['aquatiques.png','Animaux aquatiques']
+  ]) {
+    const card=node('article',null,'animal-card');
+    const img=node('img'); img.src='./images/'+file; img.alt=''; img.loading='lazy';
+    const caption=node('div'); caption.append(node('h3',title));
+    card.append(img,caption); illustrations.append(card);
+  }
+  content.append(section('Illustrations du zoo'),illustrations,section('Fiches des animaux'),grid);
 }
 function render() {
   if (!state) return;
