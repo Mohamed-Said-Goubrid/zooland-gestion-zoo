@@ -1,0 +1,1020 @@
+{
+  "animaux": {
+    "title": "Animaux",
+    "singular": "animal",
+    "table": "Animal",
+    "key": [
+      "id_animal"
+    ],
+    "fields": [
+      {
+        "name": "id_animal",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "ANI"
+      },
+      {
+        "name": "nom_an",
+        "label": "Nom",
+        "type": "text"
+      },
+      {
+        "name": "date_naiss",
+        "label": "Date de naissance",
+        "type": "date"
+      },
+      {
+        "name": "regime_alimen",
+        "label": "Régime alimentaire",
+        "type": "text"
+      },
+      {
+        "name": "poids",
+        "label": "Poids (kg)",
+        "type": "number"
+      },
+      {
+        "name": "id_personnel_occup",
+        "label": "Soigneur",
+        "type": "ref",
+        "ref": "personnels"
+      },
+      {
+        "name": "id_enclos",
+        "label": "Enclos",
+        "type": "ref",
+        "ref": "enclos"
+      },
+      {
+        "name": "id_esp",
+        "label": "Espèce",
+        "type": "ref",
+        "ref": "especes"
+      }
+    ],
+    "show": [
+      "nom_an",
+      "id_esp",
+      "id_enclos",
+      "regime_alimen",
+      "poids"
+    ],
+    "display": [
+      "nom_an",
+      "id_animal"
+    ]
+  },
+  "especes": {
+    "title": "Espèces",
+    "singular": "espèce",
+    "table": "Espece",
+    "key": [
+      "id_esp"
+    ],
+    "fields": [
+      {
+        "name": "id_esp",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "ESP"
+      },
+      {
+        "name": "nom_latin",
+        "label": "Nom latin",
+        "type": "text"
+      },
+      {
+        "name": "nom_usuel",
+        "label": "Nom usuel",
+        "type": "text"
+      },
+      {
+        "name": "menace",
+        "label": "Menacée",
+        "type": "text",
+        "optional": true
+      }
+    ],
+    "show": [
+      "nom_usuel",
+      "nom_latin",
+      "menace"
+    ],
+    "display": [
+      "nom_usuel"
+    ]
+  },
+  "enclos": {
+    "title": "Enclos",
+    "singular": "enclos",
+    "table": "Enclos",
+    "key": [
+      "id_enclos"
+    ],
+    "fields": [
+      {
+        "name": "id_enclos",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "ENC"
+      },
+      {
+        "name": "latitude",
+        "label": "Latitude",
+        "type": "number"
+      },
+      {
+        "name": "longitude",
+        "label": "Longitude",
+        "type": "number"
+      },
+      {
+        "name": "surface",
+        "label": "Surface (m²)",
+        "type": "number",
+        "optional": true
+      },
+      {
+        "name": "id_zone",
+        "label": "Zone",
+        "type": "ref",
+        "ref": "zones"
+      }
+    ],
+    "show": [
+      "id_enclos",
+      "id_zone",
+      "surface",
+      "latitude",
+      "longitude"
+    ],
+    "display": [
+      "id_enclos"
+    ]
+  },
+  "zones": {
+    "title": "Zones",
+    "singular": "zone",
+    "table": "zone",
+    "key": [
+      "id_zone"
+    ],
+    "fields": [
+      {
+        "name": "id_zone",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "ZON"
+      },
+      {
+        "name": "type",
+        "label": "Type de zone",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "id_zone",
+      "type"
+    ],
+    "display": [
+      "type"
+    ]
+  },
+  "soins": {
+    "title": "Soins",
+    "singular": "soin",
+    "table": "soin",
+    "key": [
+      "id_soin"
+    ],
+    "fields": [
+      {
+        "name": "id_soin",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "SOI"
+      },
+      {
+        "name": "dose_js",
+        "label": "Dose par jour",
+        "type": "text"
+      },
+      {
+        "name": "nature_soin",
+        "label": "Nature du soin",
+        "type": "text"
+      },
+      {
+        "name": "date_soin",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "id_animal",
+        "label": "Animal",
+        "type": "ref",
+        "ref": "animaux"
+      }
+    ],
+    "show": [
+      "id_animal",
+      "nature_soin",
+      "dose_js",
+      "date_soin"
+    ]
+  },
+  "nourritures": {
+    "title": "Nourriture",
+    "singular": "repas",
+    "table": "Nourriture",
+    "key": [
+      "id_nourr"
+    ],
+    "fields": [
+      {
+        "name": "id_nourr",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "NOU"
+      },
+      {
+        "name": "dose_journ",
+        "label": "Dose journalière",
+        "type": "text"
+      },
+      {
+        "name": "date_nour",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "id_animal",
+        "label": "Animal",
+        "type": "ref",
+        "ref": "animaux"
+      }
+    ],
+    "show": [
+      "id_animal",
+      "dose_journ",
+      "date_nour"
+    ]
+  },
+  "reparations": {
+    "title": "Réparations",
+    "singular": "réparation",
+    "table": "Reparation",
+    "key": [
+      "id_repara"
+    ],
+    "fields": [
+      {
+        "name": "id_repara",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "REP"
+      },
+      {
+        "name": "date_reparat",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "nature_reparat",
+        "label": "Nature",
+        "type": "text"
+      },
+      {
+        "name": "id_organisme",
+        "label": "Organisme",
+        "type": "ref",
+        "ref": "organismes"
+      },
+      {
+        "name": "id_enclos",
+        "label": "Enclos",
+        "type": "ref",
+        "ref": "enclos"
+      },
+      {
+        "name": "id_personnel",
+        "label": "Personnel",
+        "type": "ref",
+        "ref": "personnels",
+        "optional": true
+      }
+    ],
+    "show": [
+      "nature_reparat",
+      "date_reparat",
+      "id_enclos",
+      "id_organisme"
+    ]
+  },
+  "organismes": {
+    "title": "Organismes externes",
+    "singular": "organisme",
+    "table": "Organisme_externe",
+    "key": [
+      "id_organisme"
+    ],
+    "fields": [
+      {
+        "name": "id_organisme",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "ORG"
+      },
+      {
+        "name": "adresse",
+        "label": "Adresse",
+        "type": "text"
+      },
+      {
+        "name": "contact",
+        "label": "Contact",
+        "type": "text",
+        "optional": true
+      }
+    ],
+    "show": [
+      "id_organisme",
+      "adresse",
+      "contact"
+    ],
+    "display": [
+      "id_organisme"
+    ]
+  },
+  "personnels": {
+    "title": "Personnels",
+    "singular": "personne",
+    "table": "Personnels",
+    "key": [
+      "id_personnel"
+    ],
+    "fields": [
+      {
+        "name": "id_personnel",
+        "label": "Identifiant",
+        "type": "text"
+      },
+      {
+        "name": "nom_pers",
+        "label": "Nom",
+        "type": "text"
+      },
+      {
+        "name": "prenom_pers",
+        "label": "Prénom",
+        "type": "text"
+      },
+      {
+        "name": "salaire",
+        "label": "Salaire",
+        "type": "number"
+      },
+      {
+        "name": "date_entr",
+        "label": "Date d’entrée",
+        "type": "date"
+      },
+      {
+        "name": "id_soign_chef",
+        "label": "Soigneur référent",
+        "type": "ref",
+        "ref": "personnels",
+        "optional": true
+      }
+    ],
+    "show": [
+      "prenom_pers",
+      "nom_pers",
+      "date_entr",
+      "id_soign_chef"
+    ],
+    "readOnly": true,
+    "display": [
+      "prenom_pers",
+      "nom_pers"
+    ]
+  },
+  "fonctions": {
+    "title": "Fonctions",
+    "singular": "fonction",
+    "table": "Fonction",
+    "key": [
+      "id_fonct"
+    ],
+    "fields": [
+      {
+        "name": "id_fonct",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "FON"
+      },
+      {
+        "name": "type",
+        "label": "Fonction",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "type",
+      "id_fonct"
+    ],
+    "display": [
+      "type"
+    ]
+  },
+  "occupations": {
+    "title": "Historique des emplois",
+    "singular": "affectation à une fonction",
+    "table": "Occupe",
+    "key": [
+      "id_personnel",
+      "id_fonct",
+      "date_debut"
+    ],
+    "fields": [
+      {
+        "name": "id_personnel",
+        "label": "Personnel",
+        "type": "ref",
+        "ref": "personnels"
+      },
+      {
+        "name": "id_fonct",
+        "label": "Fonction",
+        "type": "ref",
+        "ref": "fonctions"
+      },
+      {
+        "name": "date_debut",
+        "label": "Début",
+        "type": "date"
+      },
+      {
+        "name": "date_fin",
+        "label": "Fin",
+        "type": "date",
+        "optional": true
+      }
+    ],
+    "show": [
+      "id_personnel",
+      "id_fonct",
+      "date_debut",
+      "date_fin"
+    ]
+  },
+  "boutiques": {
+    "title": "Boutiques",
+    "singular": "boutique",
+    "table": "Boutique",
+    "key": [
+      "id_boutique"
+    ],
+    "fields": [
+      {
+        "name": "id_boutique",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "BOU"
+      },
+      {
+        "name": "type_boutique",
+        "label": "Type",
+        "type": "text"
+      },
+      {
+        "name": "nom_boutique",
+        "label": "Nom",
+        "type": "text"
+      },
+      {
+        "name": "id_zone",
+        "label": "Zone",
+        "type": "ref",
+        "ref": "zones"
+      }
+    ],
+    "show": [
+      "nom_boutique",
+      "type_boutique",
+      "id_zone"
+    ],
+    "display": [
+      "nom_boutique"
+    ]
+  },
+  "chiffres": {
+    "title": "Chiffre d’affaires",
+    "singular": "chiffre d’affaires",
+    "table": "Chiffre_affaire",
+    "key": [
+      "id_boutique",
+      "date_"
+    ],
+    "fields": [
+      {
+        "name": "id_boutique",
+        "label": "Boutique",
+        "type": "ref",
+        "ref": "boutiques"
+      },
+      {
+        "name": "date_",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "montant",
+        "label": "Montant (€)",
+        "type": "number"
+      }
+    ],
+    "show": [
+      "id_boutique",
+      "date_",
+      "montant"
+    ]
+  },
+  "travailleurs": {
+    "title": "Personnel des boutiques",
+    "singular": "affectation",
+    "table": "Travailler",
+    "key": [
+      "id_personnel",
+      "id_boutique"
+    ],
+    "fields": [
+      {
+        "name": "id_personnel",
+        "label": "Personnel",
+        "type": "ref",
+        "ref": "personnels"
+      },
+      {
+        "name": "id_boutique",
+        "label": "Boutique",
+        "type": "ref",
+        "ref": "boutiques"
+      },
+      {
+        "name": "responsable",
+        "label": "Responsable (O/N)",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "id_personnel",
+      "id_boutique",
+      "responsable"
+    ]
+  },
+  "visiteurs": {
+    "title": "Visiteurs",
+    "singular": "visiteur",
+    "table": "Visiteurs",
+    "key": [
+      "id_visiteur"
+    ],
+    "fields": [
+      {
+        "name": "id_visiteur",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "VIS"
+      },
+      {
+        "name": "nom_visiteur",
+        "label": "Nom",
+        "type": "text"
+      },
+      {
+        "name": "prenom_visiteur",
+        "label": "Prénom",
+        "type": "text"
+      },
+      {
+        "name": "contact_",
+        "label": "Contact",
+        "type": "text",
+        "optional": true
+      }
+    ],
+    "show": [
+      "prenom_visiteur",
+      "nom_visiteur",
+      "contact_"
+    ],
+    "display": [
+      "prenom_visiteur",
+      "nom_visiteur"
+    ]
+  },
+  "parrainages": {
+    "title": "Parrainages",
+    "singular": "parrainage",
+    "table": "Parraine",
+    "key": [
+      "id_animal",
+      "id_visiteur",
+      "id_niv",
+      "date_par"
+    ],
+    "fields": [
+      {
+        "name": "id_animal",
+        "label": "Animal",
+        "type": "ref",
+        "ref": "animaux"
+      },
+      {
+        "name": "id_visiteur",
+        "label": "Visiteur",
+        "type": "ref",
+        "ref": "visiteurs"
+      },
+      {
+        "name": "id_niv",
+        "label": "Niveau",
+        "type": "ref",
+        "ref": "niveaux"
+      },
+      {
+        "name": "date_par",
+        "label": "Date",
+        "type": "date"
+      },
+      {
+        "name": "montant_par",
+        "label": "Montant (€)",
+        "type": "number"
+      }
+    ],
+    "show": [
+      "id_animal",
+      "id_visiteur",
+      "id_niv",
+      "date_par",
+      "montant_par"
+    ]
+  },
+  "niveaux": {
+    "title": "Niveaux de contribution",
+    "singular": "niveau",
+    "table": "Niveau_contribution",
+    "key": [
+      "id_niv"
+    ],
+    "fields": [
+      {
+        "name": "id_niv",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "NIV"
+      },
+      {
+        "name": "type_niv",
+        "label": "Niveau",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "type_niv",
+      "id_niv"
+    ],
+    "display": [
+      "type_niv"
+    ]
+  },
+  "prestations": {
+    "title": "Prestations",
+    "singular": "prestation",
+    "table": "Prestation",
+    "key": [
+      "id_prestation"
+    ],
+    "fields": [
+      {
+        "name": "id_prestation",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "PRE"
+      },
+      {
+        "name": "type_presta",
+        "label": "Prestation",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "type_presta",
+      "id_prestation"
+    ],
+    "display": [
+      "type_presta"
+    ]
+  },
+  "acces": {
+    "title": "Prestations par niveau",
+    "singular": "association",
+    "table": "a_acces",
+    "key": [
+      "id_niv",
+      "id_prestation"
+    ],
+    "fields": [
+      {
+        "name": "id_niv",
+        "label": "Niveau",
+        "type": "ref",
+        "ref": "niveaux"
+      },
+      {
+        "name": "id_prestation",
+        "label": "Prestation",
+        "type": "ref",
+        "ref": "prestations"
+      }
+    ],
+    "show": [
+      "id_niv",
+      "id_prestation"
+    ]
+  },
+  "compatibilites": {
+    "title": "Compatibilités",
+    "singular": "compatibilité",
+    "table": "Cohabiter",
+    "key": [
+      "id_esp",
+      "id_esp_1"
+    ],
+    "fields": [
+      {
+        "name": "id_esp",
+        "label": "Première espèce",
+        "type": "ref",
+        "ref": "especes"
+      },
+      {
+        "name": "id_esp_1",
+        "label": "Deuxième espèce",
+        "type": "ref",
+        "ref": "especes"
+      }
+    ],
+    "show": [
+      "id_esp",
+      "id_esp_1"
+    ]
+  },
+  "particularites": {
+    "title": "Particularités",
+    "singular": "particularité",
+    "table": "Particularites",
+    "key": [
+      "id_particu"
+    ],
+    "fields": [
+      {
+        "name": "id_particu",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "PAR"
+      },
+      {
+        "name": "type_particular",
+        "label": "Description",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "type_particular",
+      "id_particu"
+    ],
+    "display": [
+      "type_particular"
+    ]
+  },
+  "particularitesEnclos": {
+    "title": "Particularités des enclos",
+    "singular": "association",
+    "table": "possede",
+    "key": [
+      "id_enclos",
+      "id_particu"
+    ],
+    "fields": [
+      {
+        "name": "id_enclos",
+        "label": "Enclos",
+        "type": "ref",
+        "ref": "enclos"
+      },
+      {
+        "name": "id_particu",
+        "label": "Particularité",
+        "type": "ref",
+        "ref": "particularites"
+      }
+    ],
+    "show": [
+      "id_enclos",
+      "id_particu"
+    ]
+  },
+  "parents": {
+    "title": "Parents internes",
+    "singular": "relation",
+    "table": "Parent_de",
+    "key": [
+      "id_enfant",
+      "id_parent"
+    ],
+    "fields": [
+      {
+        "name": "id_enfant",
+        "label": "Animal",
+        "type": "ref",
+        "ref": "animaux"
+      },
+      {
+        "name": "id_parent",
+        "label": "Parent",
+        "type": "ref",
+        "ref": "animaux"
+      },
+      {
+        "name": "genre_parent",
+        "label": "Lien",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "id_enfant",
+      "id_parent",
+      "genre_parent"
+    ]
+  },
+  "animauxExternes": {
+    "title": "Animaux externes",
+    "singular": "animal externe",
+    "table": "animal_externe",
+    "key": [
+      "id_anim_externe"
+    ],
+    "fields": [
+      {
+        "name": "id_anim_externe",
+        "label": "Identifiant",
+        "type": "text",
+        "auto": "EXT"
+      },
+      {
+        "name": "zoo",
+        "label": "Zoo",
+        "type": "text",
+        "optional": true
+      },
+      {
+        "name": "pays",
+        "label": "Pays",
+        "type": "text",
+        "optional": true
+      }
+    ],
+    "show": [
+      "id_anim_externe",
+      "zoo",
+      "pays"
+    ],
+    "display": [
+      "id_anim_externe"
+    ]
+  },
+  "parentsExternes": {
+    "title": "Parents externes",
+    "singular": "relation",
+    "table": "parent_externe",
+    "key": [
+      "id_enfant",
+      "id_parent"
+    ],
+    "fields": [
+      {
+        "name": "id_enfant",
+        "label": "Animal",
+        "type": "ref",
+        "ref": "animaux"
+      },
+      {
+        "name": "id_parent",
+        "label": "Parent externe",
+        "type": "ref",
+        "ref": "animauxExternes"
+      },
+      {
+        "name": "genre_parent",
+        "label": "Lien",
+        "type": "text"
+      }
+    ],
+    "show": [
+      "id_enfant",
+      "id_parent",
+      "genre_parent"
+    ]
+  },
+  "remplacements": {
+    "title": "Remplacements",
+    "singular": "remplacement",
+    "table": "remplacer_soigneur",
+    "key": [
+      "id_personnel_remplace",
+      "id_personnel_remplacant",
+      "date_rempl"
+    ],
+    "fields": [
+      {
+        "name": "id_personnel_remplace",
+        "label": "Personne remplacée",
+        "type": "ref",
+        "ref": "personnels"
+      },
+      {
+        "name": "id_personnel_remplacant",
+        "label": "Remplaçant",
+        "type": "ref",
+        "ref": "personnels"
+      },
+      {
+        "name": "date_rempl",
+        "label": "Date",
+        "type": "date"
+      }
+    ],
+    "show": [
+      "id_personnel_remplace",
+      "id_personnel_remplacant",
+      "date_rempl"
+    ]
+  },
+  "affectations": {
+    "title": "Affectations aux zones",
+    "singular": "affectation",
+    "table": "sont_affectes",
+    "key": [
+      "id_zone",
+      "id_personnel"
+    ],
+    "fields": [
+      {
+        "name": "id_zone",
+        "label": "Zone",
+        "type": "ref",
+        "ref": "zones"
+      },
+      {
+        "name": "id_personnel",
+        "label": "Personnel",
+        "type": "ref",
+        "ref": "personnels"
+      }
+    ],
+    "show": [
+      "id_zone",
+      "id_personnel"
+    ]
+  },
+  "specialistes": {
+    "title": "Spécialistes",
+    "singular": "spécialiste",
+    "table": "Specialiste",
+    "key": [
+      "id_esp",
+      "id_personnel"
+    ],
+    "fields": [
+      {
+        "name": "id_esp",
+        "label": "Espèce",
+        "type": "ref",
+        "ref": "especes"
+      },
+      {
+        "name": "id_personnel",
+        "label": "Personnel",
+        "type": "ref",
+        "ref": "personnels"
+      }
+    ],
+    "show": [
+      "id_esp",
+      "id_personnel"
+    ]
+  }
+}

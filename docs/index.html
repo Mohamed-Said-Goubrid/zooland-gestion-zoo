@@ -3,43 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zooland — Démonstration interactive</title>
+  <meta name="description" content="Zooland, démonstration interactive du projet universitaire de gestion d’un zoo.">
+  <title>Zooland · Gestion du zoo</title>
   <link rel="stylesheet" href="./styles.css">
-  <script defer src="./app.js"></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Projet universitaire · PHP et SQL</p>
-      <h1>Zooland</h1>
-      <p>Retrouvez les animaux, les soins et les parrainages du zoo.</p>
-      <a href="https://github.com/Mohamed-Said-Goubrid/zooland-gestion-zoo">Voir le projet PHP et SQL sur GitHub</a>
+  <header class="topbar">
+    <a class="brand" href="#accueil" aria-label="Zooland, accueil">
+      <span class="brand-mark" aria-hidden="true">Z</span>
+      <span>Zoo’land <small>Gestion du zoo</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="demo-pill"><span></span> Démonstration</span>
+      <a class="source-link" href="https://github.com/Mohamed-Said-Goubrid/zooland-gestion-zoo">Code sur GitHub ↗</a>
     </div>
   </header>
-  <main class="wrap">
-    <p class="notice">Cette démo reprend quelques fonctions de Zooland avec des données fictives. Les changements disparaissent quand vous rechargez la page.</p>
-    <section class="stats" aria-label="Vue d’ensemble">
-      <div><strong id="count-animals">0</strong><span>Animaux</span></div>
-      <div><strong id="count-cares">0</strong><span>Soins</span></div>
-      <div><strong id="count-sponsors">0</strong><span>Parrainages</span></div>
-    </section>
-    <nav aria-label="Sections de la démonstration">
-      <button type="button" data-view="animals" aria-current="page">Animaux</button>
-      <button type="button" data-view="cares">Soins</button>
-      <button type="button" data-view="sponsors">Parrainages</button>
-      <button type="button" id="reset" class="quiet">Recommencer</button>
-    </nav>
-    <section id="workspace" aria-live="polite"></section>
-    <dialog id="dialog">
-      <form id="editor">
-        <h2 id="editor-title"></h2>
-        <div id="fields"></div>
-        <div class="actions">
-          <button type="submit">Enregistrer</button>
-          <button type="button" id="cancel" class="quiet">Annuler</button>
-        </div>
-      </form>
-    </dialog>
-  </main>
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="side-label">Navigation</p>
+      <nav id="navigation" aria-label="Navigation du zoo"></nav>
+      <div class="side-note">
+        <strong>Version de démonstration</strong>
+        <p>Les changements restent dans ce navigateur.</p>
+        <button id="reset" type="button" class="text-button">Repartir des données initiales</button>
+      </div>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section id="loading" class="loading" role="status">
+        <div class="spinner" aria-hidden="true"></div>
+        <h1>Préparation de Zooland</h1>
+        <p>PHP et la base de démonstration se chargent dans ton navigateur.</p>
+      </section>
+      <div id="content" hidden></div>
+      <p id="notice" class="notice" role="status" hidden></p>
+    </main>
+  </div>
+  <dialog id="editor">
+    <form id="edit-form">
+      <div class="dialog-head"><h2 id="edit-title"></h2><button class="close" type="button" data-close="editor" aria-label="Fermer">×</button></div>
+      <div id="edit-fields" class="form-grid"></div>
+      <p id="edit-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="secondary" data-close="editor">Annuler</button><button type="submit" class="primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+  <dialog id="details">
+    <div class="dialog-head"><h2 id="detail-title"></h2><button class="close" type="button" data-close="details" aria-label="Fermer">×</button></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <dialog id="confirm">
+    <div class="dialog-head"><h2 id="confirm-title"></h2><button class="close" type="button" data-close="confirm" aria-label="Fermer">×</button></div>
+    <p id="confirm-text"></p>
+    <div class="dialog-actions"><button type="button" class="secondary" data-close="confirm">Annuler</button><button id="confirm-action" class="primary" type="button">Confirmer</button></div>
+  </dialog>
+  <noscript>Active JavaScript pour ouvrir la démonstration de Zooland.</noscript>
+  <script type="module" src="./app.js"></script>
 </body>
 </html>
