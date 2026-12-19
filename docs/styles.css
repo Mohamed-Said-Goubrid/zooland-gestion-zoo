@@ -61,7 +61,7 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 }
 .hero .eyebrow { color: #d3e2cf; margin-bottom: 10px; }
 .hero p:last-child { margin-bottom: 0; max-width: 620px; color: #e5eee2; }
-.section-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; margin: 28px 0 14px; }
+.section-head { margin: 28px 0 14px; }
 .section-head h2, .section-head p { margin-bottom: 0; }
 .stats, .feature-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: 13px; }
 .stat, .feature, .panel, .table-wrap { background: var(--white); border: 1px solid var(--line); border-radius: 15px; }

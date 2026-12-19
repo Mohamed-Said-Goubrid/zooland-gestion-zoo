@@ -121,10 +121,8 @@ function route() {
 window.addEventListener('hashchange',route);
 function section(title, subtitle) {
   const el = node('div',null,'section-head');
-  const box = node('div');
-  box.append(node('h2',title));
-  if (subtitle) box.append(node('p',subtitle,'muted'));
-  el.append(box);
+  el.append(node('h2',title));
+  if (subtitle) el.append(node('p',subtitle,'muted'));
   return el;
 }
 function home() {
@@ -210,8 +208,7 @@ function renderTable() {
     if (!c.readOnly) {
       actions.append(button('Modifier','small',()=>openEditor(resource,row)));
       actions.append(button('Retirer','small',()=>ask('Retirer cette fiche ?','Cette modification concerne uniquement ta démonstration locale.',()=>remove(resource,row))));
-    }
-    if (c.readOnly) actions.append(button('Détails','small',()=>showDetails(resource,row)));
+    } else actions.append(button('Détails','small',()=>showDetails(resource,row)));
     const td = node('td'); td.append(actions); line.append(td); tbody.append(line);
   }
   table.append(tbody); wrap.append(table); target.append(wrap);
