@@ -1,5 +1,12 @@
 # Zooland — application web de gestion de zoo
 
+## Essayer la démonstration
+
+[Ouvrir la démonstration interactive de Zooland](https://mohamed-said-goubrid.github.io/zooland-gestion-zoo/)
+
+La démonstration s’utilise directement dans le navigateur. Elle propose une adaptation en JavaScript avec des données fictives pour explorer les animaux, les soins et les parrainages. Les changements restent dans la session du navigateur. Le code PHP et le schéma SQL du projet universitaire restent disponibles ci-dessous.
+
+
 Projet universitaire réalisé en binôme autour d’une application PHP et SQL destinée au suivi des activités d’un zoo. Ce dépôt présente une sélection de pages et le schéma relationnel.
 
 ## Besoin et fonctionnalités

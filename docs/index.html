@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zooland — Démonstration interactive</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Projet universitaire · PHP et SQL</p>
+      <h1>Zooland</h1>
+      <p>Explorez la gestion des animaux, des soins et des parrainages du zoo.</p>
+      <a href="https://github.com/Mohamed-Said-Goubrid/zooland-gestion-zoo">Voir le projet PHP et SQL sur GitHub</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="notice">Démonstration interactive adaptée pour le navigateur. Les données sont fictives et les modifications restent dans cette session.</p>
+    <section class="stats" aria-label="Vue d’ensemble">
+      <div><strong id="count-animals">0</strong><span>Animaux</span></div>
+      <div><strong id="count-cares">0</strong><span>Soins</span></div>
+      <div><strong id="count-sponsors">0</strong><span>Parrainages</span></div>
+    </section>
+    <nav aria-label="Sections de la démonstration">
+      <button type="button" data-view="animals" aria-current="page">Animaux</button>
+      <button type="button" data-view="cares">Soins</button>
+      <button type="button" data-view="sponsors">Parrainages</button>
+      <button type="button" id="reset" class="quiet">Recommencer</button>
+    </nav>
+    <section id="workspace" aria-live="polite"></section>
+    <dialog id="dialog">
+      <form id="editor">
+        <h2 id="editor-title"></h2>
+        <div id="fields"></div>
+        <div class="actions">
+          <button type="submit">Enregistrer</button>
+          <button type="button" id="cancel" class="quiet">Annuler</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
