@@ -56,7 +56,7 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 .hero {
   border-radius: 22px; min-height: 240px; padding: clamp(22px,4vw,40px);
   display: flex; flex-direction: column; justify-content: flex-end; color: white;
-  background: linear-gradient(90deg,rgba(18,48,36,.94),rgba(22,54,38,.68) 52%,rgba(22,54,38,.16)), url("./images/home-hero.png") center 48% / cover;
+  background: linear-gradient(90deg,rgba(18,48,36,.94),rgba(22,54,38,.68) 52%,rgba(22,54,38,.16)), url("./images/Nature.jpeg") center 48% / cover;
   box-shadow: 0 10px 24px #26493419;
 }
 .hero .eyebrow { color: #d3e2cf; margin-bottom: 10px; }
@@ -74,6 +74,9 @@ h3 { font-size: 1rem; margin-bottom: 6px; }
 .feature p { color: var(--muted); font-size: .87rem; margin: 0 0 8px; }
 .feature .open { font-size: .83rem; font-weight: 700; color: var(--green); }
 .page-head { margin-bottom: 18px; }
+.page-head.with-cover { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.page-cover { width: clamp(120px,24vw,240px); height: 115px; object-fit: cover; border-radius: 12px; }
+.page-cover.poster { object-fit: contain; background: var(--deep); }
 .page-head .eyebrow { margin-bottom: 5px; }
 .page-head h1 { font-size: clamp(1.9rem,3.4vw,2.7rem); }
 .tabs { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0; }
@@ -139,5 +142,7 @@ dialog::backdrop { background: #172a21a0; }
   .search { width: 100%; }
   .form-grid { grid-template-columns: 1fr; }
   .hero { min-height: 200px; border-radius: 14px; }
+  .page-head.with-cover { gap: 10px; }
+  .page-cover { width: 90px; height: 75px; }
 }
 @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }

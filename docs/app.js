@@ -8,6 +8,12 @@ const nouns = {
   parents:'une relation', animauxExternes:'un animal externe', parentsExternes:'une relation',
   remplacements:'un remplacement', affectations:'une affectation', specialistes:'un spécialiste'
 };
+const sectionImages = {
+  animaux:'dashboard-zoo1.jpeg', soins:'soins-et-nouritures.jpeg',
+  habitats:'Nature.jpeg', personnel:'personnels.jpeg',
+  boutiques:'dashboard-money.jpeg', reparations:'reparations.png',
+  visiteurs:'parrainage2.png', familles:'felins.png'
+};
 const groups = [
   {id:'accueil', label:'Vue d’ensemble', icon:'V'},
   {id:'animaux', label:'Animaux', icon:'A', lists:['animaux']},
@@ -159,9 +165,14 @@ function home() {
 }
 function listPage(g) {
   const c = state.catalog[list];
-  const head = node('div',null,'page-head');
-  head.append(node('p',g.label,'eyebrow'),node('h1',c.title));
-  if (g.id==='animaux') head.append(node('p','Consulte les fiches et ouvre un animal pour voir ses soins, son alimentation et sa famille.','muted'));
+  const head = node('div',null,'page-head with-cover');
+  const intro = node('div');
+  intro.append(node('p',g.label,'eyebrow'),node('h1',c.title));
+  if (g.id==='animaux') intro.append(node('p','Consulte les fiches et ouvre un animal pour voir ses soins, son alimentation et sa famille.','muted'));
+  const cover = node('img',null,'page-cover'+(list==='parrainages'?' poster':''));
+  cover.src='./images/'+(list==='parrainages'?'parrainage.png':sectionImages[g.id]);
+  cover.alt=''; cover.decoding='async';
+  head.append(intro,cover);
   content.append(head);
   if (g.lists.length > 1) {
     const tabs = node('div',null,'tabs');
@@ -327,11 +338,13 @@ function animalDetail(row) {
 }
 function imageFor(name) {
   const n=normal(name);
-  if (/lion|tigre|panthere|guepard|leopard|felin/.test(n)) return './images/felins.png';
+  if (/tigre/.test(n)) return './images/home-hero.png';
+  if (/lion|panthere|guepard|leopard|felin/.test(n)) return './images/felins.png';
+  if (/ours/.test(n)) return './images/dashboard-zoo1.jpeg';
   if (/singe|chimpanz|gorille|orang|macaque|primate/.test(n)) return './images/primates.png';
   if (/aigle|faucon|vautour|rapace/.test(n)) return './images/rapaces.png';
   if (/otarie|phoque|dauphin|aquat|requin/.test(n)) return './images/aquatiques.png';
-  return './images/home-hero.png';
+  return './images/Nature.jpeg';
 }
 function gallery() {
   const head=node('div',null,'page-head');
@@ -341,7 +354,7 @@ function gallery() {
   for (const a of state.rows.animaux) {
     const species=state.rows.especes.find(s=>s.id_esp===a.id_esp);
     const card=node('article',null,'animal-card');
-    const img=node('img');img.src=imageFor(species?.nom_usuel);img.alt='Illustration de l’espèce';img.loading='lazy';
+    const img=node('img');img.src=imageFor(species?.nom_usuel);img.alt='Illustration du zoo';img.loading='lazy';
     const body=node('div');
     body.append(node('h3',a.nom_an),node('p',species?.nom_usuel || 'Espèce'),button('Voir la fiche','small',()=>animalDetail(a)));
     card.append(img,body); grid.append(card);
