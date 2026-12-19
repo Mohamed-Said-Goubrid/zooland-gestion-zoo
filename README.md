@@ -18,7 +18,10 @@ La démo reprend quelques fonctions en JavaScript avec des données fictives. On
 ## Fichiers du dépôt
 
 - `public_html/` contient les pages PHP publiées, leur mise en forme et les illustrations.
-- `sql/creation_table.sql` contient la définition des tables et des relations.
+- [`sql/creation_table.sql`](./sql/creation_table.sql) crée les tables et leurs relations.
+- [`sql/requetes.sql`](./sql/requetes.sql) regroupe les requêtes du projet.
+- [`sql/Supression_tables.sql`](./sql/Supression_tables.sql) contient les commandes de suppression des tables.
+- [`sql/drop.sql`](./sql/drop.sql) est une copie de ce dernier fichier, sous le nom utilisé dans l’archive web.
 - [Le rapport](./docs/rapport-zooland.pdf) présente le modèle conceptuel, le modèle relationnel, le dictionnaire des données et des exemples de requêtes.
 
 Les numéros étudiants sont masqués sur la couverture du rapport public.
