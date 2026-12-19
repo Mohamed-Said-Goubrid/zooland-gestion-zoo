@@ -1,27 +1,36 @@
-# Zooland — gestion de zoo
+# Zooland — application web de gestion de zoo
 
-Projet web universitaire réalisé en binôme autour de la gestion des activités d’un zoo. Ce dépôt présente une sélection de pages et le schéma relationnel du projet.
+Projet universitaire réalisé en binôme autour d’une application PHP et SQL destinée au suivi des activités d’un zoo. Ce dépôt présente une sélection de pages et le schéma relationnel.
 
-## Fonctionnalités étudiées
+## Besoin et fonctionnalités
 
-- Consultation et gestion des animaux.
-- Suivi des soins et de l’alimentation.
-- Gestion du personnel, des réparations et des parrainages.
-- Consultation de données liées aux boutiques et aux activités du zoo.
+L’application organise plusieurs activités métier.
 
-## Technologies
-
-PHP · SQL · HTML · CSS
+- Consulter les animaux, leurs particularités et leurs informations de suivi.
+- Présenter les soins et l’alimentation associés aux animaux.
+- Consulter des informations sur le personnel et les affectations.
+- Suivre les réparations et les données de chiffre d’affaires des boutiques.
+- Présenter les fonctionnalités de parrainage et les recherches disponibles.
 
 ## Organisation
 
-- `public_html/` contient les pages et styles présentés.
-- `sql/creation_table.sql` décrit les tables de la base de données.
+| Élément | Contenu |
+| --- | --- |
+| `public_html/` | Pages PHP et feuille de style présentées |
+| `public_html/includes/layout.php` | Structure commune des pages |
+| `public_html/assets/style.css` | Mise en forme de l’interface |
+| `sql/creation_table.sql` | Définition des tables et relations |
 
-## Portée de cette présentation
+Le schéma couvre notamment les espèces, les animaux, les enclos, les soins, la nourriture, le personnel et les parrainages.
 
-Le dépôt contient un extrait du projet destiné à présenter les choix de développement et de modélisation. Certains composants nécessaires au lancement, ainsi que les données et médias de démonstration, ne sont pas inclus. L’extrait ne constitue donc pas une application autonome.
+## Lecture du projet
+
+Les pages de consultation et les formulaires illustrent la circulation des données entre l’interface et le modèle relationnel. Le schéma SQL permet de comprendre les liens entre les entités métier.
+
+## Portée de la version publique
+
+Ce dépôt contient des extraits de l’application. Certains composants nécessaires au lancement, les données de démonstration et les médias ne sont pas inclus. La version publique ne peut donc pas être exécutée seule. Les fichiers originaux du projet sont conservés dans le dépôt privé.
 
 ## Compétences mobilisées
 
-Développement web · Bases de données relationnelles · Organisation de pages PHP
+PHP · SQL · HTML · CSS · Modélisation relationnelle · Développement web
