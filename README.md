@@ -2,37 +2,49 @@
 
 ![Illustration du zoo](./docs/images/Nature.jpeg)
 
-Dans ce projet en binôme, nous avons travaillé sur une application web de gestion de zoo avec PHP et SQL. Le sujet couvre le suivi des animaux et plusieurs activités du zoo.
+## Le projet
 
-## Essayer la démo
+Nous avons réalisé en binôme une application web de gestion de zoo. Le projet relie des pages PHP à une base de données relationnelle Oracle. L’objectif est de retrouver les informations sur les animaux et de suivre les activités du zoo au fil du temps.
 
-[**Ouvrir Zooland dans le navigateur**](https://mohamed-said-goubrid.github.io/zooland-gestion-zoo/)
+## Ce qu’on peut consulter et gérer
 
-La démonstration charge PHP et une base SQLite dans le navigateur. Au premier lancement, le moteur PHP représente environ 20 Mo.
+- **Animaux et habitats** — retrouver un animal, son espèce et son enclos, puis consulter les zones et les compatibilités.
+- **Soins et nourriture** — suivre les soins et les doses de nourriture associés aux animaux.
+- **Personnel et réparations** — consulter les affectations et suivre les réparations des enclos.
+- **Boutiques et visiteurs** — consulter les recettes des boutiques et les parrainages proposés aux visiteurs.
+- **Familles** — retrouver les liens de parenté entre animaux.
 
-On peut consulter les fiches des animaux, gérer les soins et la nourriture, parcourir les enclos, les réparations, les boutiques et les parrainages. Les données utilisées sont fictives. Les modifications restent dans le navigateur et le bouton de réinitialisation remet les données de départ.
+## Exemple de parcours
 
-La démonstration reprend les principales fonctionnalités du projet. Elle utilise SQLite pour fonctionner dans le navigateur. L’application universitaire d’origine utilise Oracle.
+Depuis la liste des animaux, on peut ouvrir une fiche pour consulter ses soins, son alimentation et ses liens familiaux. Dans la démonstration, on peut aussi modifier des données puis revenir aux valeurs de départ.
 
-## Ce qu’on trouve dans le projet
+## La base de données
 
-- Des pages pour consulter les animaux, leurs soins et leur alimentation.
-- Des pages sur le personnel, les affectations et les réparations.
-- Le suivi des parrainages et du chiffre d’affaires des boutiques.
-- Le schéma SQL des tables et de leurs relations.
+Les tables relient notamment les animaux aux espèces et aux enclos, ainsi que les soins et les repas aux animaux. Le rapport présente la modélisation de la base et des exemples de requêtes.
+
+## Essayer la démonstration
+
+[Ouvrir Zooland dans le navigateur](https://mohamed-said-goubrid.github.io/zooland-gestion-zoo/)
+
+Au premier chargement, la page télécharge le moteur PHP. La démonstration utilise SQLite et des données fictives dans le navigateur. Les changements restent dans la copie locale du visiteur. Le bouton de réinitialisation remet les données de départ.
 
 ## Fichiers du dépôt
 
-- `public_html/` contient les pages PHP publiées, leur mise en forme et les illustrations.
-- [`sql/creation_table.sql`](./sql/creation_table.sql) crée les tables et leurs relations.
-- [`sql/requetes.sql`](./sql/requetes.sql) regroupe les requêtes du projet.
-- [`sql/insertion.sql`](./sql/insertion.sql) ajoute les données fictives du zoo.
-- [`sql/Supression_tables.sql`](./sql/Supression_tables.sql) contient les commandes de suppression des tables.
-- [`sql/drop.sql`](./sql/drop.sql) est une copie de ce dernier fichier, sous le nom utilisé dans l’archive web.
-- [Le rapport](./docs/rapport-zooland.pdf) présente le modèle conceptuel, le modèle relationnel, le dictionnaire des données et des exemples de requêtes.
+- `public_html/` contient une partie des pages PHP d’origine, leur mise en forme et les illustrations.
+- [Création des tables](./sql/creation_table.sql) et [insertion des données](./sql/insertion.sql) décrivent la structure et les données de départ.
+- [Requêtes](./sql/requetes.sql) rassemble les requêtes du projet.
+- [Suppression des tables](./sql/Supression_tables.sql) et [copie sous le nom drop.sql](./sql/drop.sql) sont conservées dans le dossier SQL.
+- [Rapport](./docs/rapport-zooland.pdf) présente le modèle conceptuel, le modèle relationnel, le dictionnaire des données et des exemples de requêtes.
+- `docs/` contient la démonstration. Le code PHP de celle-ci se trouve dans `docs/live/` et l’interface dans `docs/app.js`.
 
-Les numéros étudiants sont masqués sur la couverture du rapport public.
+Les numéros étudiants sont masqués sur la couverture du rapport public. Le site universitaire d’origine utilise Oracle et ses autres fichiers PHP restent dans le dépôt privé.
 
-Le dossier `docs/` contient la démonstration et son code PHP dans `docs/live/`. La [procédure de reconstruction](./demo-runtime/README.md) explique comment la lancer et reconstruire le moteur.
+## Ouvrir la démonstration en local
 
-Le dépôt public contient aussi une partie de l’application PHP d’origine dans `public_html/`. Les autres fichiers de cette version restent dans le dépôt privé.
+Depuis la racine du dépôt
+
+```sh
+python -m http.server 8000 --directory docs
+```
+
+Ouvrir `http://localhost:8000`. La [procédure de reconstruction](./demo-runtime/README.md) décrit les étapes pour reconstruire les fichiers de la démonstration.
