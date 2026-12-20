@@ -1,5 +1,7 @@
 # Zooland
 
+![Illustration du zoo](./docs/images/Nature.jpeg)
+
 Dans ce projet en binôme, nous avons travaillé sur une application web de gestion de zoo avec PHP et SQL. Le sujet couvre le suivi des animaux et plusieurs activités du zoo.
 
 ## Essayer la démo
